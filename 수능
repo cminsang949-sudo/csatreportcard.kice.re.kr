@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대학수학능력시험 성적증명서 발급시스템</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-logo">
+            <img src="https://i.namu.wiki/i/Z2whAd1D2FAgql1iU9qOxypMgr26u561ehdjqX86RXhLJsuyKKRhYitPhxSMWpo1Dw1AeKDASTCvxJcvud7ECw.svg" alt="한국교육과정평가원">        
+            <span class="lang-switch">KOR | ENG</span>
+        </div>
+        <nav class="header-nav">
+            <a href="#" class="nav-item active">증명서 발급</a>
+           <a href="https://csatreportcardkice0.vercel.app/index.html" class="nav-item">증명서 진위확인</a>
+    
+            <a href="#" class="nav-item">FAQ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="procedure-box">
+            <h2>증명서 발급 절차</h2>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-header">Step 01</div>
+                    <div class="step-content">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <p>증명서 선택 (국문, 영문)</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-down procedure-arrow"></i>
+                
+                <div class="step">
+                    <div class="step-header">Step 02</div>
+                    <div class="step-content">
+                        <i class="fa-solid fa-user-check"></i>
+                        <p>본인 인증</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-down procedure-arrow"></i>
+
+                <div class="step">
+                    <div class="step-header">Step 03</div>
+                    <div class="step-content">
+                        <i class="fa-solid fa-calendar-alt"></i>
+                        <p>응시 학년도 선택</p>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-down procedure-arrow"></i>
+
+                <div class="step final-step">
+                    <div class="step-header">Step 04</div>
+                    <div class="step-content">
+                        <i class="fa-solid fa-print"></i>
+                        <p>성적증명서 출력</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-box">
+            <div class="form-title">
+                <i class="fa-solid fa-circle form-icon"></i>
+                <h3>증명서 선택</h3>
+                <div class="radio-group">
+                    <label><input type="radio" name="cert_lang" checked> 국문</label>
+                    <label><input type="radio" name="cert_lang"> 영문</label>
+                </div>
+            </div>
+
+            <div class="login-section">
+                <div class="login-option active">
+                    <input type="radio" id="login_cert" name="login_type" checked>
+                    <label for="login_cert">공동/간편인증서 로그인</label>
+                </div>
+                
+                <div class="login-details">
+                    <p class="login-info">
+                        <strong>로그인</strong> ※ 다른 사람의 주민등록번호를 부정하게 사용하는 경우 처벌받습니다. (주민등록법 제37조)
+                    </p>
+                    <div class="input-row">
+    <label>주민등록번호</label>
+    <div class="rrn-container">
+        <input type="text" id="rrn_front" maxlength="6" placeholder="앞 6자리" onkeyup="moveFocus(this, 'rrn_back')">
+        <span class="dash">~</span>
+        <input type="password" id="rrn_back" maxlength="7" placeholder="뒤 7자리">
+    </div>
+</div>
+
+<a href="javascript:void(0);" onclick="checkLogin()" class="btn-cert-login">공동/간편인증서 로그인</a>
+            
+            <div class="security-section">
+                <div class="security-title">
+                    <i class="fa-solid fa-key"></i>
+                    키보드보안 프로그램
+                </div>
+                <div class="security-options">
+                    <label><input type="checkbox"> 선택</label>
+                    <button class="btn-install">설치</button>
+                </div>
+            </div>
+            <span class="note">※ 개인정보 보호를 위해 정보 입력 시 키보드 보안 프로그램 설치를 권장합니다.(선택사항)</span>
+
+            <div class="no-auth-info">
+                <p class="warning-text">
+                    ※ 본인 인증 수단이 없는 경우 [<strong>발급처 : 043-931-0882</strong> (09시~18시, 점심시간 제외)]<br>
+                    한국교육과정평가원 성적증명서 발급처를 방문하거나 우편 및 FAX 발급 신청 가능합니다.
+                </p>
+                <button class="btn-guide">방문/우편/FAX 발급 안내</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="#">개인정보처리방침</a> | 
+        <a href="#">이용약관</a> | 
+        <a href="#">오시는 길</a>
+    </footer>
+   <div id="certSelectModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left">
+                <i class="fa-solid fa-lock"></i> 공동인증서
+            </div>
+            <div class="tab-right active">
+                <i class="fa-solid fa-fingerprint"></i> 간편인증서
+            </div>
+        </div>
+
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+
+            <h4 class="cert-title">인증서위치</h4>
+
+            <div class="cert-list">
+                <div class="cert-item" onclick="openNaverAuthInputModal()">
+                    <img src="https://placehold.co/32x32/03C75A/FFFFFF?text=N" class="cert-icon" alt="네이버">
+                    <span class="cert-name">네이버인증서</span>
+                </div>
+                <div class="cert-item" onclick="openTossAuthInputModal()">
+                    <img src="https://placehold.co/32x32/0064FF/FFFFFF?text=T" class="cert-icon" alt="토스">
+                    <span class="cert-name">토스인증서</span>
+                </div>
+                <div class="cert-item" onclick="openKakaoAuthInputModal()">
+                    <img src="https://placehold.co/32x32/FEE500/000000?text=K" class="cert-icon" alt="카카오">
+                    <span class="cert-name">카카오톡 인증서</span>
+                </div>
+                <div class="cert-item" onclick="openPassAuthInputModal()">
+                    <img src="https://placehold.co/32x32/E61F25/FFFFFF?text=P" class="cert-icon" alt="PASS">
+                    <span class="cert-name">통신사(SKT/KT/LG U+) 인증서</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn-close" onclick="closeAllModals()">닫기</button>
+            <img src="https://placehold.co/60x20/ccc/fff?text=Security" class="footer-logo" alt="보안로고">
+        </div>
+    </div>
+</div>
+
+<div id="kakaoAuthInputModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left"><i class="fa-solid fa-lock"></i> 공동인증서</div>
+            <div class="tab-right active"><i class="fa-solid fa-fingerprint"></i> 간편인증서</div>
+        </div>
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+            <h4 class="cert-title">인증서위치</h4>
+            <div class="selected-cert-display kakao-theme">
+                <img src="https://placehold.co/24x24/FEE500/000000?text=K" class="sm-icon">
+                <span>카카오톡 인증서</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left:auto; color:#ccc;"></i>
+            </div>
+            <div class="auth-form-box kakao-theme">
+                <p class="form-desc">카카오톡 인증을 시작합니다.</p>
+                <div class="form-row"><label>이름</label><input type="text" id="kakao_name" value="홍길동"></div>
+                <div class="form-row"><label>생년월일</label><input type="text" id="kakao_birth" value="20060529" readonly style="background:#f5f5f5;"></div>
+                <div class="form-row"><label>휴대폰번호</label><input type="text" id="kakao_phone" placeholder="휴대폰번호 '-' 없이 입력"></div>
+                <div class="agree-box">
+                    <label><input type="checkbox" checked> 전체 동의</label>
+                    <div class="sub-agree">
+                        <label><input type="checkbox" checked> 개인정보 수집/이용 동의</label>
+                        <label><input type="checkbox" checked> 제3자 제공 동의</label>
+                    </div>
+                </div>
+                <button class="btn-action-provider kakao-theme" onclick="requestKakaoAuth()">인증요청</button>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-close" onclick="closeAllModals()">닫기</button></div>
+    </div>
+</div>
+
+<div id="kakaoAuthProcessModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left"><i class="fa-solid fa-lock"></i> 공동인증서</div>
+            <div class="tab-right active"><i class="fa-solid fa-fingerprint"></i> 간편인증서</div>
+        </div>
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+            <h4 class="cert-title">인증서위치</h4>
+             <div class="selected-cert-display kakao-theme">
+                <img src="https://placehold.co/24x24/FEE500/000000?text=K" class="sm-icon">
+                <span>카카오톡 인증서</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left:auto; color:#ccc;"></i>
+            </div>
+            <div class="auth-form-box process-box kakao-theme">
+                <p class="form-desc">카카오톡 인증을 시작합니다.</p>
+                <div class="process-icons">
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-regular fa-comment-dots"></i></div>
+                        <p>카카오톡 앱에서<br>메시지 확인</p>
+                    </div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                        <p>간편인증<br>진행</p>
+                    </div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <p>인증 완료 후,<br>인증 완료 클릭</p>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-retry">다시요청</button>
+                    <button class="btn-complete kakao-theme" onclick="completeAuth()">인증완료</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-close" onclick="closeAllModals()">닫기</button></div>
+    </div>
+</div>
+
+<div id="naverAuthInputModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left"><i class="fa-solid fa-lock"></i> 공동인증서</div>
+            <div class="tab-right active"><i class="fa-solid fa-fingerprint"></i> 간편인증서</div>
+        </div>
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+            <h4 class="cert-title">인증서위치</h4>
+            <div class="selected-cert-display naver-theme">
+                <img src="https://placehold.co/24x24/03C75A/FFFFFF?text=N" class="sm-icon">
+                <span>네이버 인증서</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left:auto; color:#ccc;"></i>
+            </div>
+            <div class="auth-form-box naver-theme">
+                <p class="form-desc">네이버 인증을 시작합니다.</p>
+                <div class="form-row"><label>이름</label><input type="text" id="naver_name" value="홍길동"></div>
+                <div class="form-row"><label>생년월일</label><input type="text" id="naver_birth" value="20060529" readonly style="background:#f5f5f5;"></div>
+                <div class="form-row"><label>휴대폰번호</label><input type="text" id="naver_phone" placeholder="휴대폰번호 '-' 없이 입력"></div>
+                <div class="agree-box">
+                    <label><input type="checkbox" checked> 전체 동의</label>
+                    <div class="sub-agree">
+                        <label><input type="checkbox" checked> 개인정보 수집/이용 동의</label>
+                        <label><input type="checkbox" checked> 제3자 제공 동의</label>
+                    </div>
+                </div>
+                <button class="btn-action-provider naver-theme" onclick="requestNaverAuth()">인증요청</button>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-close" onclick="closeAllModals()">닫기</button></div>
+    </div>
+</div>
+
+<div id="naverAuthProcessModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left"><i class="fa-solid fa-lock"></i> 공동인증서</div>
+            <div class="tab-right active"><i class="fa-solid fa-fingerprint"></i> 간편인증서</div>
+        </div>
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+            <h4 class="cert-title">인증서위치</h4>
+             <div class="selected-cert-display naver-theme">
+                <img src="https://placehold.co/24x24/03C75A/FFFFFF?text=N" class="sm-icon">
+                <span>네이버 인증서</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left:auto; color:#ccc;"></i>
+            </div>
+            <div class="auth-form-box process-box naver-theme">
+                <p class="form-desc">네이버 인증을 시작합니다.</p>
+                <div class="process-icons">
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-regular fa-comment-dots"></i></div>
+                        <p>네이버 앱에서<br>메시지 확인</p>
+                    </div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                        <p>간편인증<br>진행</p>
+                    </div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <p>인증 완료 후,<br>인증 완료 클릭</p>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-retry">다시요청</button>
+                    <button class="btn-complete naver-theme" onclick="completeAuth()">인증완료</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-close" onclick="closeAllModals()">닫기</button></div>
+    </div>
+</div>
+
+<div id="tossAuthInputModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left"><i class="fa-solid fa-lock"></i> 공동인증서</div>
+            <div class="tab-right active"><i class="fa-solid fa-fingerprint"></i> 간편인증서</div>
+        </div>
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+            <h4 class="cert-title">인증서위치</h4>
+            <div class="selected-cert-display toss-theme">
+                <img src="https://placehold.co/24x24/0064FF/FFFFFF?text=T" class="sm-icon">
+                <span>토스 인증서</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left:auto; color:#ccc;"></i>
+            </div>
+            <div class="auth-form-box toss-theme">
+                <p class="form-desc">토스 인증을 시작합니다.</p>
+                <div class="form-row"><label>이름</label><input type="text" id="toss_name" value="홍길동"></div>
+                <div class="form-row"><label>생년월일</label><input type="text" id="toss_birth" value="20060529" readonly style="background:#f5f5f5;"></div>
+                <div class="form-row"><label>휴대폰번호</label><input type="text" id="toss_phone" placeholder="휴대폰번호 '-' 없이 입력"></div>
+                <div class="agree-box">
+                    <label><input type="checkbox" checked> 전체 동의</label>
+                    <div class="sub-agree">
+                        <label><input type="checkbox" checked> 개인정보 수집/이용 동의</label>
+                        <label><input type="checkbox" checked> 제3자 제공 동의</label>
+                    </div>
+                </div>
+                <button class="btn-action-provider toss-theme" onclick="requestTossAuth()">인증요청</button>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-close" onclick="closeAllModals()">닫기</button></div>
+    </div>
+</div>
+
+<div id="tossAuthProcessModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left"><i class="fa-solid fa-lock"></i> 공동인증서</div>
+            <div class="tab-right active"><i class="fa-solid fa-fingerprint"></i> 간편인증서</div>
+        </div>
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+            <h4 class="cert-title">인증서위치</h4>
+             <div class="selected-cert-display toss-theme">
+                <img src="https://placehold.co/24x24/0064FF/FFFFFF?text=T" class="sm-icon">
+                <span>토스 인증서</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left:auto; color:#ccc;"></i>
+            </div>
+            <div class="auth-form-box process-box toss-theme">
+                <p class="form-desc">토스 인증을 시작합니다.</p>
+                <div class="process-icons">
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-regular fa-comment-dots"></i></div>
+                        <p>토스 앱에서<br>메시지 확인</p>
+                    </div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                        <p>간편인증<br>진행</p>
+                    </div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <p>인증 완료 후,<br>인증 완료 클릭</p>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-retry">다시요청</button>
+                    <button class="btn-complete toss-theme" onclick="completeAuth()">인증완료</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-close" onclick="closeAllModals()">닫기</button></div>
+    </div>
+</div>
+
+<div id="passAuthInputModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left"><i class="fa-solid fa-lock"></i> 공동인증서</div>
+            <div class="tab-right active"><i class="fa-solid fa-fingerprint"></i> 간편인증서</div>
+        </div>
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+            <h4 class="cert-title">인증서위치</h4>
+            <div class="selected-cert-display pass-theme">
+                <img src="https://placehold.co/24x24/E61F25/FFFFFF?text=P" class="sm-icon">
+                <span>통신사(PASS) 인증서</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left:auto; color:#ccc;"></i>
+            </div>
+            <div class="auth-form-box pass-theme">
+                <p class="form-desc">PASS 인증을 시작합니다.</p>
+                <div class="form-row"><label>이름</label><input type="text" id="pass_name" value="홍길동"></div>
+                <div class="form-row"><label>생년월일</label><input type="text" id="pass_birth" value="20060529" readonly style="background:#f5f5f5;"></div>
+                <div class="form-row"><label>휴대폰번호</label><input type="text" id="pass_phone" placeholder="휴대폰번호 '-' 없이 입력"></div>
+                <div class="agree-box">
+                    <label><input type="checkbox" checked> 전체 동의</label>
+                    <div class="sub-agree">
+                        <label><input type="checkbox" checked> 개인정보 수집/이용 동의</label>
+                        <label><input type="checkbox" checked> 제3자 제공 동의</label>
+                    </div>
+                </div>
+                <button class="btn-action-provider pass-theme" onclick="requestPassAuth()">인증요청</button>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-close" onclick="closeAllModals()">닫기</button></div>
+    </div>
+</div>
+
+<div id="passAuthProcessModal" class="modal-overlay" style="display: none;">
+    <div class="modal-window">
+        <div class="modal-header-tabs">
+            <div class="tab-left"><i class="fa-solid fa-lock"></i> 공동인증서</div>
+            <div class="tab-right active"><i class="fa-solid fa-fingerprint"></i> 간편인증서</div>
+        </div>
+        <div class="modal-body">
+            <div class="company-logos">
+                <img src="https://placehold.co/120x30/transparent/005bac?text=ANYSIGN" alt="AnySign">
+                <img src="https://placehold.co/120x30/transparent/ED1C24?text=HANCOM" alt="Hancom">
+            </div>
+            <h4 class="cert-title">인증서위치</h4>
+             <div class="selected-cert-display pass-theme">
+                <img src="https://placehold.co/24x24/E61F25/FFFFFF?text=P" class="sm-icon">
+                <span>통신사(PASS) 인증서</span>
+                <i class="fa-solid fa-chevron-up" style="margin-left:auto; color:#ccc;"></i>
+            </div>
+            <div class="auth-form-box process-box pass-theme">
+                <p class="form-desc">PASS 인증을 시작합니다.</p>
+                <div class="process-icons">
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-regular fa-comment-dots"></i></div>
+                        <p>PASS 앱에서<br>메시지 확인</p>
+                    </div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-solid fa-fingerprint"></i></div>
+                        <p>간편인증<br>진행</p>
+                    </div>
+                    <div class="p-arrow"><i class="fa-solid fa-chevron-right"></i></div>
+                    <div class="p-icon-item">
+                        <div class="circle-icon"><i class="fa-solid fa-desktop"></i></div>
+                        <p>인증 완료 후,<br>인증 완료 클릭</p>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-retry">다시요청</button>
+                    <button class="btn-complete pass-theme" onclick="completeAuth()">인증완료</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer"><button class="btn-close" onclick="closeAllModals()">닫기</button></div>
+    </div>
+</div>
+
+
+<script>
+    const CORRECT_NUMBER = "0605293474512"; 
+    const TARGET_URL = "https://csatreportcard-kice-re-krtfissuview.vercel.app/"; // 이 URL은 원하는 주소로 변경하세요
+
+    // 모든 팝업 닫기
+    function closeAllModals() {
+        document.querySelectorAll('.modal-overlay').forEach(modal => modal.style.display = 'none');
+    }
+
+    // 로그인 버튼 로직 (1단계 팝업 열기)
+    function checkLogin() {
+        const front = document.getElementById('rrn_front').value;
+        const back = document.getElementById('rrn_back').value;
+        if ((front + back).replace(/\s/g, "") === CORRECT_NUMBER) {
+            closeAllModals();
+            document.getElementById('certSelectModal').style.display = 'flex';
+        } else {
+            alert("주민등록번호가 올바르지 않습니다.");
+            document.getElementById('rrn_front').value = "";
+            document.getElementById('rrn_back').value = "";
+        }
+    }
+
+    // --- 2단계 인증 입력 팝업 열기 함수 ---
+    function openKakaoAuthInputModal() { closeAllModals(); document.getElementById('kakaoAuthInputModal').style.display = 'flex'; }
+    function openNaverAuthInputModal() { closeAllModals(); document.getElementById('naverAuthInputModal').style.display = 'flex'; }
+    function openTossAuthInputModal() { closeAllModals(); document.getElementById('tossAuthInputModal').style.display = 'flex'; }
+    function openPassAuthInputModal() { closeAllModals(); document.getElementById('passAuthInputModal').style.display = 'flex'; }
+
+
+    // --- 3단계 인증 요청 및 진행 팝업 열기 함수 ---
+    function requestKakaoAuth() {
+        const phone = document.getElementById('kakao_phone').value;
+        if(phone.length < 10) { alert("휴대폰 번호를 입력해주세요."); return; }
+        closeAllModals();
+        document.getElementById('kakaoAuthProcessModal').style.display = 'flex';
+    }
+
+    function requestNaverAuth() {
+        const phone = document.getElementById('naver_phone').value;
+        if(phone.length < 10) { alert("휴대폰 번호를 입력해주세요."); return; }
+        closeAllModals();
+        document.getElementById('naverAuthProcessModal').style.display = 'flex';
+    }
+    
+    function requestTossAuth() {
+        const phone = document.getElementById('toss_phone').value;
+        if(phone.length < 10) { alert("휴대폰 번호를 입력해주세요."); return; }
+        closeAllModals();
+        document.getElementById('tossAuthProcessModal').style.display = 'flex';
+    }
+    
+    function requestPassAuth() {
+        const phone = document.getElementById('pass_phone').value;
+        if(phone.length < 10) { alert("휴대폰 번호를 입력해주세요."); return; }
+        closeAllModals();
+        document.getElementById('passAuthProcessModal').style.display = 'flex';
+    }
+
+    // 최종 완료 (모든 인증이 이 함수를 최종적으로 호출하여 URL로 이동)
+    function completeAuth() { // 함수명 변경: completeKakaoAuth -> completeAuth (공통 함수)
+        window.location.href = TARGET_URL;
+    }
+
+    // 주민번호 앞자리 입력 시 자동 넘김
+    function moveFocus(current, nextFieldID) {
+        if (current.value.length >= 6) document.getElementById(nextFieldID).focus();
+    }
+    
+    // 엔터키 연결
+    document.getElementById("rrn_back").addEventListener("keypress", (e) => { if (e.key === "Enter") checkLogin(); });
+    // 각 인증사별 휴대폰 입력칸 엔터 연결
+    document.getElementById("kakao_phone").addEventListener("keypress", (e) => { if (e.key === "Enter") requestKakaoAuth(); });
+    document.getElementById("naver_phone").addEventListener("keypress", (e) => { if (e.key === "Enter") requestNaverAuth(); });
+    document.getElementById("toss_phone").addEventListener("keypress", (e) => { if (e.key === "Enter") requestTossAuth(); });
+    document.getElementById("pass_phone").addEventListener("keypress", (e) => { if (e.key === "Enter") requestPassAuth(); });
+</script>
+   
+              
+
+
+            
